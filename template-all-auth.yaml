@@ -229,6 +229,20 @@ Resources:
             Method: get
             ApiId: !Ref SampleHttpApi
 
+  # Authenticated identity inspection: any signed-in Cognito user (email scope)
+  WhoAmILambdaFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Events:
+        RootGet:
+          Type: HttpApi
+          Properties:
+            Auth:
+              Authorizer: GeneralAuth
+            Path: /whoami
+            Method: get
+            ApiId: !Ref SampleHttpApi
+
   CustomLambdaAuthFunction:
     Type: AWS::Serverless::Function
     Properties:
